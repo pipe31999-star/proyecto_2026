@@ -19,10 +19,36 @@ export default function DeleteConfirmModal({
   if (!isOpen || !product) return null;
 
   return (
-    <div className="fixed inset-0 bg-gradient-to-br from-black/30 via-black/20 to-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-        {/* Header with Icon */}
-        <div className="bg-red-50 px-6 py-4 flex items-center gap-3">
+    <>
+      <style>{`
+        @keyframes fadeInBackdrop {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes zoomInModal {
+          from { 
+            opacity: 0; 
+            transform: scale(0.85) translateY(20px);
+          }
+          to { 
+            opacity: 1; 
+            transform: scale(1) translateY(0);
+          }
+        }
+        @keyframes slideIn {
+          from { transform: translateX(-10px); opacity: 0; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+        .delete-backdrop { animation: fadeInBackdrop 0.3s ease-out; }
+        .delete-modal { animation: zoomInModal 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .delete-header { animation: slideIn 0.4s ease-out 0.1s backwards; }
+        .delete-body { animation: slideIn 0.4s ease-out 0.15s backwards; }
+        .delete-footer { animation: slideIn 0.4s ease-out 0.2s backwards; }
+      `}</style>
+      <div className="delete-backdrop fixed inset-0 bg-gradient-to-br from-black/30 via-black/20 to-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="delete-modal bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+          {/* Header with Icon */}
+          <div className="delete-header bg-red-50 px-6 py-4 flex items-center gap-3">
           <div className="p-2 bg-red-100 rounded-lg">
             <AlertTriangle className="text-red-600" size={24} />
           </div>
@@ -33,7 +59,7 @@ export default function DeleteConfirmModal({
         </div>
 
         {/* Body with Product Details */}
-        <div className="p-6 space-y-4">
+        <div className="delete-body p-6 space-y-4">
           <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
             <p className="text-xs text-gray-600 font-medium mb-2">PRODUCTO A ELIMINAR</p>
             <div className="space-y-2">
@@ -65,8 +91,8 @@ export default function DeleteConfirmModal({
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="flex items-center gap-3 p-6 border-t border-gray-200 bg-gray-50">
+        {/* Footer con Acciones */}
+        <div className="delete-footer flex items-center gap-3 p-6 border-t border-gray-200 bg-gray-50">
           <button
             onClick={onCancel}
             disabled={loading}
@@ -83,7 +109,8 @@ export default function DeleteConfirmModal({
             {loading ? 'Eliminando...' : 'Eliminar'}
           </button>
         </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

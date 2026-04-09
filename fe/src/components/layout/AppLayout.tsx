@@ -58,7 +58,7 @@ export function AppLayout() {
       <div className="h-1 bg-[#1e40af]" />
 
       {/* Contenido de la página */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 py-8">
         <Outlet />
       </main>
 

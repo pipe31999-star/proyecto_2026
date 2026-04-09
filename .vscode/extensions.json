@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "bradlc.vscode-tailwindcss",
+    "React-Native.react-native-tools",
+    "ms-vscode.vscode-typescript-next"
+  ]
+}

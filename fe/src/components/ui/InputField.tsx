@@ -7,6 +7,19 @@
 import { useState, type ReactNode } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
+// Inyectar estilos de animación
+const animationStyles = `
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  
+  .shake-error {
+    animation: shake 0.4s ease-in-out;
+  }
+`;
+
 interface InputFieldProps {
   label: string;
   name: string;
@@ -72,11 +85,11 @@ export function InputField({
           aria-describedby={error ? `${name}-error` : undefined}
           className={`block w-full rounded-lg border ${icon ? "pl-10" : "px-3"} ${
             isPassword ? "pr-10" : icon ? "pr-3" : ""
-          } py-2.5 text-sm transition-colors duration-200 placeholder:text-gray-400 focus:outline-none focus:ring-2 ${
+          } py-2.5 text-sm transition-all duration-300 focus:outline-none focus:ring-2 ${
             error
-              ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+              ? "border-red-500 focus:border-red-500 focus:ring-red-500/20 shake-error"
               : "border-gray-300 focus:border-[#1e40af] focus:ring-[#1e40af]/20"
-          }`}
+          } placeholder:text-gray-400 hover:border-gray-400 focus:shadow-lg`}
         />
         {isPassword && (
           <button

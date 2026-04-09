@@ -28,20 +28,50 @@ export function Button({
 }: ButtonProps) {
 
   const baseClasses =
-    "btn-glow rounded-lg px-6 py-3 text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 relative overflow-hidden";
+    "btn-glow rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60 relative overflow-hidden " +
+    "hover:scale-105 hover:shadow-lg active:scale-95 " +
+    "focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500";
 
   const variantClasses =
     variant === "primary"
-      ? "bg-[#1e3a8a] text-white hover:bg-[#1e40af]"
-      : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50";
+      ? "bg-[#1e3a8a] text-white hover:bg-[#1e40af] shadow-md hover:shadow-xl"
+      : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400";
 
   const widthClass = fullWidth ? "w-full" : "";
 
   return (
     <>
       <style>{`
-        .btn-glow:active {
-          transform: scale(0.98);
+        .btn-glow {
+          position: relative;
+          overflow: hidden;
+        }
+        
+        .btn-glow::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.3);
+          transform: translate(-50%, -50%);
+          transition: width 0.6s ease-out, height 0.6s ease-out;
+        }
+        
+        .btn-glow:active::before {
+          width: 300px;
+          height: 300px;
+        }
+        
+        @keyframes pulse-subtle {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.8; }
+        }
+        
+        .btn-glow:disabled {
+          animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
       `}</style>
       <button

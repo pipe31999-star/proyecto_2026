@@ -318,8 +318,8 @@ export default function CatalogPage() {
       </div>
 
       {/* Búsqueda y Filtros */}
-      <div className="bg-white rounded-lg p-4 border border-gray-200">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-8 gap-4 items-end">
+      <div className="bg-white rounded-lg p-4 border border-gray-200 overflow-x-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
           {/* Categoría */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -444,6 +444,7 @@ export default function CatalogPage() {
         </div>
       ) : (
         <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
@@ -568,6 +569,7 @@ export default function CatalogPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 

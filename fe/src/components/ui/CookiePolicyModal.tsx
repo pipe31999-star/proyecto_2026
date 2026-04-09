@@ -21,16 +21,38 @@ export function CookiePolicyModal({ onClose }: CookiePolicyModalProps) {
   }, [onClose]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      onClick={onClose}
-    >
+    <>
+      <style>{`
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes zoomIn {
+          from { 
+            opacity: 0; 
+            transform: scale(0.9);
+          }
+          to { 
+            opacity: 1; 
+            transform: scale(1);
+          }
+        }
+        .modal-backdrop { animation: fadeIn 0.3s ease-out; }
+        .modal-content { animation: zoomIn 0.4s ease-out; }
+        .scroll-smooth {
+          scroll-behavior: smooth;
+        }
+      `}</style>
       <div
-        className="relative w-full max-w-lg rounded-xl bg-white shadow-xl"
-        onClick={(e) => e.stopPropagation()}
+        className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+        onClick={onClose}
       >
-        {/* Encabezado */}
-        <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+        <div
+          className="modal-content relative w-full max-w-lg rounded-xl bg-white shadow-xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Encabezado */}
+          <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
           <h3 className="text-base font-bold text-gray-900">
             Política de Cookies
           </h3>
@@ -45,7 +67,7 @@ export function CookiePolicyModal({ onClose }: CookiePolicyModalProps) {
         </div>
 
         {/* Contenido con scroll */}
-        <div className="max-h-[60vh] overflow-y-auto px-6 py-4 text-sm text-gray-600 space-y-4">
+        <div className="scroll-smooth max-h-[60vh] overflow-y-auto px-6 py-4 text-sm text-gray-600 space-y-4">
           <p className="text-xs text-gray-400">
             Última actualización: marzo 2026
           </p>
@@ -163,17 +185,18 @@ export function CookiePolicyModal({ onClose }: CookiePolicyModalProps) {
           </section>
         </div>
 
-        {/* Pie del modal */}
-        <div className="border-t border-gray-200 px-6 py-4">
-          <button
-            type="button"
-            onClick={onClose}
-            className="w-full rounded-lg bg-[#1e3a8a] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1e40af] transition-colors"
-          >
-            Entendido
-          </button>
+          {/* Pie del modal */}
+          <div className="border-t border-gray-200 px-6 py-4">
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full rounded-lg bg-[#1e3a8a] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1e40af] transition-colors"
+            >
+              Entendido
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

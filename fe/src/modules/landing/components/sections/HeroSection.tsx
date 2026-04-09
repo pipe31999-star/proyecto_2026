@@ -47,7 +47,7 @@ export default function HeroSection() {
           <span className="text-blue-300">Calidad y Estilo a tu Alcance</span>
         </h1>
         <p className="text-gray-200 text-lg mb-8 max-w-xl mx-auto">
-            Somos una fábrica colombiana especializada en la producción de calzado nacional de alta calidad  para su negocio. Con más de 5 años de experiencia, nos dedicamos a ofrecerte los mejores productos.        </p>
+          Somos una fábrica colombiana especializada en la producción de calzado nacional de alta calidad  para su negocio. Con más de 5 años de experiencia, nos dedicamos a ofrecerte los mejores productos.        </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             to="/catalog"
@@ -66,9 +66,9 @@ export default function HeroSection() {
         {/* Indicador de scroll */}
         <a href="#categorias" aria-label="Desplazar hacia abajo" className="scroll-mouse mt-10 flex justify-center block">
           <svg width="28" height="44" viewBox="0 0 28 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1.5" y="1.5" width="25" height="41" rx="12.5" stroke="white" strokeOpacity="0.7" strokeWidth="2"/>
-            <circle className="scroll-wheel" cx="14" cy="12" r="3" fill="white" fillOpacity="0.8"/>
-            <polyline points="9,32 14,38 19,32" stroke="white" strokeOpacity="0.7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <rect x="1.5" y="1.5" width="25" height="41" rx="12.5" stroke="white" strokeOpacity="0.7" strokeWidth="2" />
+            <circle className="scroll-wheel" cx="14" cy="12" r="3" fill="white" fillOpacity="0.8" />
+            <polyline points="9,32 14,38 19,32" stroke="white" strokeOpacity="0.7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
       </div>
